@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Wujud Zat - Media Belajar Kelas 4 SD</title>
+    <!-- Tailwind CSS untuk Desain Responsif & Menarik -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk Font Anak Sekolah yang Menyenangkan -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .font-bubble {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Efek animasi gelombang air untuk dekorasi */
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .anim-wave {
+            animation: wave 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- HEADER / NAVIGASI UTAMA -->
+    <header class="bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500 text-white shadow-lg p-4 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl anim-wave">🧪</span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bubble tracking-wide">PETUALANGAN WUJUD ZAT</h1>
+                    <p class="text-xs text-teal-100 font-bold">Lab Sains Virtual Kelas 4 SD</p>
+                </div>
+            </div>
+            <!-- Menu Tabs -->
+            <nav class="flex gap-1 bg-white/20 p-1 rounded-full text-sm">
+                <button onclick="switchTab('lab')" id="tab-lab" class="px-3 py-1.5 rounded-full font-bold transition-all bg-white text-emerald-600 shadow-sm">
+                    🔬 Lab Partikel
+                </button>
+                <button onclick="switchTab('sortir')" id="tab-sortir" class="px-3 py-1.5 rounded-full font-bold transition-all text-white hover:bg-white/10">
+                    🔍 Detektif Zat
+                </button>
+                <button onclick="switchTab('perubahan')" id="tab-perubahan" class="px-3 py-1.5 rounded-full font-bold transition-all text-white hover:bg-white/10">
+                    ⚡ Kuis Perubahan
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- AREA UTAMA APLIKASI -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-grow">
+
+        <!-- TAB 1: LABORATORIUM PARTIKEL -->
+        <section id="section-lab" class="block transition-all duration-300">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kontrol & Informasi -->
+                <div class="md:col-span-1 bg-white p-6 rounded-3xl shadow-md border-4 border-emerald-100 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">MODE BELAJAR</span>
+                        <h2 class="text-2xl font-bubble text-emerald-600 mt-2">Laboratorium Partikel 🔬</h2>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Yuk, amati bagaimana partikel/molekul bergerak! Gunakan tombol pemanas atau pendingin di bawah untuk mengubah suhu air.
+                        </p>
+                    </div>
+
+                    <!-- Informasi Wujud Saat Ini -->
+                    <div class="bg-teal-50 p-4 rounded-2xl border border-teal-100 my-4 text-center">
+                        <div class="text-xs text-teal-600 font-bold uppercase tracking-wider">Wujud Saat Ini:</div>
+                        <div id="wujud-status" class="text-xl font-bubble text-teal-800 mt-1">PADAT (Es Batu)</div>
+                        <div id="wujud-desc" class="text-xs text-slate-500 mt-1">Molekul sangat rapat, teratur, dan hanya bergetar di tempat.</div>
+                    </div>
+
+                    <!-- Kontrol Suhu -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 flex justify-between">
+                                <span>Suhu Wadah:</span>
+                                <span id="temp-display" class="text-emerald-600 font-bubble text-lg">0°C</span>
+                            </label>
+                            <input type="range" id="temp-slider" min="-20" max="120" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setQuickTemp(-20)" class="bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold py-2 px-3 rounded-xl text-xs transition-colors border border-sky-300">
+                                ❄️ Bekukan (-20°C)
+                            </button>
+                            <button onclick="setQuickTemp(100)" class="bg-orange-100 hover:bg-orange-200 text-orange-700 font-bold py-2 px-3 rounded-xl text-xs transition-colors border border-orange-300">
+                                🔥 Panaskan (100°C)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canvas Visualisasi Partikel -->
+                <div class="md:col-span-2 bg-white p-6 rounded-3xl shadow-md border-4 border-emerald-100 flex flex-col items-center">
+                    <div class="w-full flex justify-between items-center mb-4">
+                        <span class="text-sm font-bold text-slate-600">Simulasi Gelas Kimia Virtual</span>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                            <span class="text-xs font-bold text-red-500" id="kompor-indicator">Kompor Mati</span>
+                        </div>
+                    </div>
+
+                    <!-- Wadah Simulasi -->
+                    <div class="relative w-full max-w-[420px] bg-slate-50 border-x-4 border-b-4 border-slate-400 rounded-b-3xl p-2 h-[300px] overflow-hidden shadow-inner">
+                        <canvas id="particleCanvas" width="400" height="280" class="w-full h-full"></canvas>
+                        <!-- Efek Gelembung / Uap -->
+                        <div id="steam-container" class="absolute inset-0 pointer-events-none"></div>
+                    </div>
+
+                    <!-- Keterangan Grafis Singkat -->
+                    <div class="grid grid-cols-3 gap-2 w-full mt-4 text-center text-[11px] font-bold">
+                        <div class="bg-blue-50 p-2 rounded-xl text-blue-700">🧊 PADAT<br>Rapat & Teratur</div>
+                        <div class="bg-teal-50 p-2 rounded-xl text-teal-700">💧 CAIR<br>Renggang & Mengalir</div>
+                        <div class="bg-purple-50 p-2 rounded-xl text-purple-700">💨 GAS<br>Bebas & Cepat</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: GAME SORTIR BENDA (DETEKTIF ZAT) -->
+        <section id="section-sortir" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-teal-100">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">GAME MENGELOMPOKKAN</span>
+                        <h2 class="text-3xl font-bubble text-teal-600 mt-2">Detektif Zat Cilik 🔍</h2>
+                        <p class="text-sm text-slate-600">Bantu Lab menyelesaikan kekacauan benda! Masukkan benda ke wadah wujud yang tepat.</p>
+                    </div>
+                    <!-- Score & Timer -->
+                    <div class="flex gap-4">
+                        <div class="bg-amber-100 px-4 py-2 rounded-2xl text-center border-2 border-amber-300">
+                            <div class="text-[10px] text-amber-800 font-bold uppercase">Skor Kamu</div>
+                            <div id="sortir-score" class="text-2xl font-bubble text-amber-700">0</div>
+                        </div>
+                        <div class="bg-rose-100 px-4 py-2 rounded-2xl text-center border-2 border-rose-300">
+                            <div class="text-[10px] text-rose-800 font-bold uppercase">Sisa Benda</div>
+                            <div id="sortir-remaining" class="text-2xl font-bubble text-rose-700">10</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Container Utama Game -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Sisi Kiri: Benda yang Harus Disortir -->
+                    <div class="lg:col-span-1 bg-slate-50 p-6 rounded-2xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center min-h-[250px]">
+                        <div id="sortir-card-container" class="w-full max-w-[240px]">
+                            <!-- Card benda dinamis akan dimasukkan lewat JS -->
+                        </div>
+                        <div id="game-over-sortir" class="hidden text-center py-6">
+                            <span class="text-5xl">🏆</span>
+                            <h3 class="text-xl font-bubble text-emerald-600 mt-2">Luar Biasa!</h3>
+                            <p class="text-xs text-slate-500 mt-1">Semua benda berhasil kamu kelompokkan dengan benar.</p>
+                            <button onclick="resetSortirGame()" class="mt-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-sm transition-colors shadow-sm">
+                                Main Lagi 🔄
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sisi Kanan: 3 Keranjang Tujuan -->
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Keranjang Padat -->
+                        <div onclick="submitSort('Padat')" class="cursor-pointer group bg-blue-50/50 hover:bg-blue-50 border-4 border-blue-200 hover:border-blue-400 p-4 rounded-2xl flex flex-col items-center justify-between text-center transition-all shadow-sm">
+                            <div class="text-5xl group-hover:scale-110 transition-transform">📦</div>
+                            <div class="mt-3">
+                                <h4 class="font-bubble text-blue-700 text-lg">PADAT</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">Bentuk & volume tetap meskipun dipindah tempat.</p>
+                            </div>
+                            <div class="mt-4 bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-xs font-bold w-full group-hover:bg-blue-200">
+                                Pilih Padat 👈
+                            </div>
+                        </div>
+
+                        <!-- Keranjang Cair -->
+                        <div onclick="submitSort('Cair')" class="cursor-pointer group bg-cyan-50/50 hover:bg-cyan-50 border-4 border-cyan-200 hover:border-cyan-400 p-4 rounded-2xl flex flex-col items-center justify-between text-center transition-all shadow-sm">
+                            <div class="text-5xl group-hover:scale-110 transition-transform">💧</div>
+                            <div class="mt-3">
+                                <h4 class="font-bubble text-cyan-700 text-lg">CAIR</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">Bentuk mengikuti wadahnya, volumenya tetap.</p>
+                            </div>
+                            <div class="mt-4 bg-cyan-100 text-cyan-800 px-4 py-1.5 rounded-full text-xs font-bold w-full group-hover:bg-cyan-200">
+                                Pilih Cair 👈
+                            </div>
+                        </div>
+
+                        <!-- Keranjang Gas -->
+                        <div onclick="submitSort('Gas')" class="cursor-pointer group bg-purple-50/50 hover:bg-purple-50 border-4 border-purple-200 hover:border-purple-400 p-4 rounded-2xl flex flex-col items-center justify-between text-center transition-all shadow-sm">
+                            <div class="text-5xl group-hover:scale-110 transition-transform">💨</div>
+                            <div class="mt-3">
+                                <h4 class="font-bubble text-purple-700 text-lg">GAS</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">Bentuk & volume berubah memenuhi seluruh ruangan.</p>
+                            </div>
+                            <div class="mt-4 bg-purple-100 text-purple-800 px-4 py-1.5 rounded-full text-xs font-bold w-full group-hover:bg-purple-200">
+                                Pilih Gas 👈
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pesan Feedback Pop-Up Ringan -->
+                <div id="feedback-sortir" class="hidden mt-4 p-3 rounded-xl text-center font-bold text-sm"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: TANTANGAN PERUBAHAN WUJUD (KUIS INTERAKTIF) -->
+        <section id="section-perubahan" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 rounded-3xl shadow-md border-4 border-purple-100">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">KUIS PETUALANGAN</span>
+                        <h2 class="text-3xl font-bubble text-purple-600 mt-2">Petualangan Perubahan Zat ⚡</h2>
+                        <p class="text-sm text-slate-600">Selesaikan misi membantu warga desa memahami peristiwa perubahan wujud zat!</p>
+                    </div>
+                    <!-- Skor Kuis -->
+                    <div class="bg-purple-50 border-2 border-purple-200 px-6 py-2 rounded-2xl text-center">
+                        <div class="text-xs font-bold text-purple-700 uppercase">Misi Selesai</div>
+                        <div id="quiz-progress" class="text-xl font-bubble text-purple-800">0 / 6</div>
+                    </div>
+                </div>
+
+                <!-- Tampilan Soal Kuis -->
+                <div id="quiz-box" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Kartu Skenario / Soal -->
+                    <div class="md:col-span-2 bg-gradient-to-br from-slate-50 to-purple-50/30 p-6 rounded-2xl border-2 border-purple-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs font-bold text-purple-500 uppercase tracking-wider" id="quiz-no">MISI #1</span>
+                                <span class="bg-white px-3 py-1 rounded-full text-xs font-bold border border-purple-100 shadow-sm" id="quiz-points">⭐ +100 Poin</span>
+                            </div>
+                            <!-- Narasi Soal -->
+                            <div id="quiz-question" class="text-lg font-bold text-slate-800 leading-relaxed mb-6">
+                                "Riko lupa memasukkan es krimnya kembali ke freezer. Beberapa menit kemudian, es krim tersebut berubah menjadi cairan manis di atas meja. Peristiwa apakah ini?"
+                            </div>
+                        </div>
+
+                        <!-- Opsi Pilihan Jawaban -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+                            <!-- Tombol pilihan akan dimuat dinamis oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Sisi Kanan: Panduan Diagram Edukasi -->
+                    <div class="md:col-span-1 bg-purple-50/50 p-6 rounded-2xl border border-purple-100 flex flex-col justify-between">
+                        <h4 class="font-bubble text-purple-700 text-sm mb-3 text-center">Peta Perubahan Wujud</h4>
+                        
+                        <!-- Mini visual guide -->
+                        <div class="space-y-2 text-xs">
+                            <div class="bg-white p-2 rounded-lg border border-purple-100 flex justify-between items-center">
+                                <span class="font-bold">Padat ➔ Cair</span>
+                                <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-bold">Mencair</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-purple-100 flex justify-between items-center">
+                                <span class="font-bold">Cair ➔ Padat</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-bold">Membeku</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-purple-100 flex justify-between items-center">
+                                <span class="font-bold">Cair ➔ Gas</span>
+                                <span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-bold">Menguap</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-purple-100 flex justify-between items-center">
+                                <span class="font-bold">Gas ➔ Cair</span>
+                                <span class="bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full font-bold">Mengembun</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-purple-100 flex justify-between items-center">
+                                <span class="font-bold">Padat ➔ Gas</span>
+                                <span class="bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full font-bold">Menyublim</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-purple-100 flex justify-between items-center">
+                                <span class="font-bold">Gas ➔ Padat</span>
+                                <span class="bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full font-bold">Mengkristal</span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box khusus kuis -->
+                        <div id="quiz-feedback" class="mt-4 p-3 rounded-xl text-center font-bold text-xs hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Tampilan Sukses Akhir Kuis (Sertifikat) -->
+                <div id="quiz-finish-container" class="hidden text-center py-10 max-w-xl mx-auto">
+                    <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 p-8 rounded-3xl border-4 border-amber-300 shadow-xl relative overflow-hidden">
+                        <!-- Pita Hiasan -->
+                        <div class="absolute -right-12 -top-12 bg-amber-400 text-white font-bold py-16 px-16 transform rotate-45 text-xs">JUARA</div>
+                        
+                        <span class="text-7xl">🎓</span>
+                        <h3 class="text-3xl font-bubble text-amber-800 mt-4">Sertifikat Ilmuwan Cilik!</h3>
+                        <p class="text-slate-600 font-bold mt-2">Diberikan kepada siswa hebat yang berhasil menuntaskan seluruh tantangan perubahan wujud zat.</p>
+                        
+                        <!-- Nama Siswa Dinamis -->
+                        <div class="my-6">
+                            <input type="text" id="student-name" placeholder="Tulis Namamu di Sini..." class="text-center font-bubble text-xl text-emerald-700 bg-white border-2 border-emerald-300 px-4 py-2 rounded-full focus:outline-none focus:border-emerald-500 w-full max-w-sm shadow-sm">
+                        </div>
+
+                        <div class="flex justify-center gap-4 mt-6">
+                            <button onclick="restartQuiz()" class="bg-slate-500 hover:bg-slate-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors shadow-sm">
+                                Ulangi Kuis 🔄
+                            </button>
+                            <button onclick="printCertificate()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors shadow-sm">
+                                Cetak Piagam 🖨️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PETUNJUK GURU (FOOTER COLLAPSIBLE) -->
+    <footer class="bg-slate-800 text-slate-300 py-6 px-4 mt-12 border-t-4 border-slate-700">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <h3 class="font-bubble text-emerald-400 text-lg">💡 Catatan Guru</h3>
+                <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                    Aplikasi ini dirancang untuk mendampingi pembelajaran IPAS BAB 2 Kelas 4 SD Kurikulum Merdeka. Anda dapat meminta murid membuka **Lab Partikel** saat menjelaskan konsep molekul, meminta mereka mengerjakan **Detektif Zat** sebagai formatif mandiri, dan menyelesaikan **Kuis Perubahan** untuk asesmen akhir bab.
+                </p>
+            </div>
+            <div class="text-xs text-slate-500">
+                Media Belajar Interaktif SD • Kurikulum Merdeka
+            </div>
+        </div>
+    </footer>
+
+    <!-- AUDIO SYNTHESIZER (Web Audio API) -->
+    <script>
+        // Membuat sound effects sederhana tanpa file eksternal
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (type === 'success') {
+                // Suara nada ceria naik (sukses)
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3); // A5
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'fail') {
+                // Suara nada rendah menurun (salah)
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.3); // A2
+                gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'click') {
+                // Suara pop klik pendek
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+    </script>
+
+    <!-- LOGIKA SIMULASI PARTIKEL (CANVAS) -->
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        const tempSlider = document.getElementById('temp-slider');
+        const tempDisplay = document.getElementById('temp-display');
+        const wujudStatus = document.getElementById('wujud-status');
+        const wujudDesc = document.getElementById('wujud-desc');
+        const komporIndicator = document.getElementById('kompor-indicator');
+
+        // Parameter Partikel
+        let particles = [];
+        const maxParticles = 45;
+        let temperature = 0; // -20 sampai 120
+
+        class Particle {
+            constructor(homeX, homeY) {
+                this.homeX = homeX;
+                this.homeY = homeY;
+                this.x = homeX;
+                this.y = homeY;
+                this.radius = 12;
+                this.vx = 0;
+                this.vy = 0;
+                this.angle = Math.random() * Math.PI * 2;
+            }
+
+            update(temp) {
+                if (temp <= 0) {
+                    // WUJUD PADAT: Bergetar kuat/lemah di tempat asal saja
+                    const intensity = Math.max(0.2, (temp + 20) / 10);
+                    this.angle += 0.5;
+                    this.x = this.homeX + Math.sin(this.angle) * (intensity * 0.8);
+                    this.y = this.homeY + Math.cos(this.angle) * (intensity * 0.8);
+                    this.vx = 0;
+                    this.vy = 0;
+                } else if (temp > 0 && temp < 100) {
+                    // WUJUD CAIR: Bergerak mengalir di dasar wadah, saling bersentuhan
+                    const speedMultiplier = (temp / 100) * 1.5 + 0.3;
+                    this.vx += (Math.random() - 0.5) * 0.4 * speedMultiplier;
+                    this.vy += (Math.random() - 0.5) * 0.4 * speedMultiplier;
+
+                    // Batasi kecepatan maks
+                    this.vx = Math.max(-1.5, Math.min(1.5, this.vx));
+                    this.vy = Math.max(-1.5, Math.min(1.5, this.vy));
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    // Batasan wadah bagian dasar (menumpuk di bawah)
+                    const minY = 140; 
+                    const maxY = canvas.height - this.radius - 6;
+                    const minX = this.radius + 6;
+                    const maxX = canvas.width - this.radius - 6;
+
+                    if (this.x < minX) { this.x = minX; this.vx *= -1; }
+                    if (this.x > maxX) { this.x = maxX; this.vx *= -1; }
+                    if (this.y < minY) { this.y += 0.5; this.vy *= -0.2; }
+                    if (this.y > maxY) { this.y = maxY; this.vy *= -0.5; }
+
+                    // Tarikan gravitasi palsu agar mengumpul di bawah
+                    this.vy += 0.05;
+                } else {
+                    // WUJUD GAS: Bergerak super cepat di seluruh area wadah
+                    const gasSpeed = (temp - 100) / 20 + 2.5;
+                    if (this.vx === 0 || Math.abs(this.vx) < 1) {
+                        this.vx = (Math.random() - 0.5) * gasSpeed;
+                        this.vy = (Math.random() - 0.5) * gasSpeed;
+                    }
+
+                    // Tambahkan dorongan energi bebas
+                    this.x += this.vx * 1.2;
+                    this.y += this.vy * 1.2;
+
+                    const minY = this.radius + 6;
+                    const maxY = canvas.height - this.radius - 6;
+                    const minX = this.radius + 6;
+                    const maxX = canvas.width - this.radius - 6;
+
+                    if (this.x < minX) { this.x = minX; this.vx *= -1; }
+                    if (this.x > maxX) { this.x = maxX; this.vx *= -1; }
+                    if (this.y < minY) { this.y = minY; this.vy *= -1; }
+                    if (this.y > maxY) { this.y = maxY; this.vy *= -1; }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+
+                // Warna partikel berubah sesuai suhu wadah
+                if (temperature <= 0) {
+                    ctx.fillStyle = '#60a5fa'; // Biru cerah (Dingin)
+                    ctx.strokeStyle = '#1d4ed8';
+                } else if (temperature > 0 && temperature < 100) {
+                    ctx.fillStyle = '#2dd4bf'; // Toska air (Sedang)
+                    ctx.strokeStyle = '#0f766e';
+                } else {
+                    ctx.fillStyle = '#f87171'; // Merah gas (Panas)
+                    ctx.strokeStyle = '#b91c1c';
+                }
+
+                ctx.lineWidth = 2;
+                ctx.fill();
+                ctx.stroke();
+                ctx.closePath();
+
+                // Efek kilauan cahaya pada partikel (agar terlihat bulat bagus)
+                ctx.beginPath();
+                ctx.arc(this.x - 3, this.y - 3, 3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+
+        // Inisialisasi posisi partikel yang tersusun rapi untuk Padat
+        function initParticles() {
+            particles = [];
+            const cols = 9;
+            const rows = 5;
+            const startX = 60;
+            const startY = 160;
+            const spacing = 26;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const hX = startX + c * spacing;
+                    const hY = startY + r * spacing;
+                    particles.push(new Particle(hX, hY));
+                }
+            }
+        }
+
+        function updatePhysics() {
+            temperature = parseInt(tempSlider.value);
+            tempDisplay.innerText = `${temperature}°C`;
+
+            // Atur status display penjelasan
+            if (temperature <= 0) {
+                wujudStatus.innerText = "❄️ PADAT (Es Batu)";
+                wujudStatus.className = "text-xl font-bubble text-blue-600 mt-1";
+                wujudDesc.innerText = "Molekul rapat beraturan, berdekatan, dan hanya bergetar sedikit.";
+                komporIndicator.innerText = "Pendingin Aktif";
+                komporIndicator.className = "text-xs font-bold text-blue-500 animate-pulse";
+            } else if (temperature > 0 && temperature < 100) {
+                wujudStatus.innerText = "💧 CAIR (Air)";
+                wujudStatus.className = "text-xl font-bubble text-teal-600 mt-1";
+                wujudDesc.innerText = "Molekul agak renggang, bergerak mengalir bebas, menyesuaikan bentuk dasar gelas.";
+                komporIndicator.innerText = "Kompor Sedang";
+                komporIndicator.className = "text-xs font-bold text-teal-500";
+            } else {
+                wujudStatus.innerText = "💨 GAS (Uap Air)";
+                wujudStatus.className = "text-xl font-bubble text-red-600 mt-1";
+                wujudDesc.innerText = "Molekul sangat renggang, bergerak acak ke segala arah dengan kecepatan tinggi!";
+                komporIndicator.innerText = "Pemanas Tinggi 🔥";
+                komporIndicator.className = "text-xs font-bold text-red-500 animate-bounce";
+            }
+
+            // Update & Gambar Partikel
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update(temperature);
+                p.draw();
+            });
+
+            // Efek Uap Ekstra jika suhu Gas
+            if (temperature >= 100) {
+                spawnSteamEffect();
+            }
+
+            requestAnimationFrame(updatePhysics);
+        }
+
+        function setQuickTemp(targetVal) {
+            playSound('click');
+            tempSlider.value = targetVal;
+        }
+
+        // Efek gelembung uap kecil yang melayang di atas jika mendidih
+        function spawnSteamEffect() {
+            if (Math.random() < 0.15) {
+                const steam = document.createElement('div');
+                steam.innerHTML = '💨';
+                steam.style.position = 'absolute';
+                steam.style.left = `${Math.random() * 80 + 10}%`;
+                steam.style.bottom = '10%';
+                steam.style.fontSize = `${Math.random() * 10 + 10}px`;
+                steam.style.opacity = '0.7';
+                steam.style.transition = 'all 1.5s ease-out';
+                steam.style.pointerEvents = 'none';
+                
+                const container = document.getElementById('steam-container');
+                container.appendChild(steam);
+
+                setTimeout(() => {
+                    steam.style.transform = `translateY(-150px) scale(1.5)`;
+                    steam.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => {
+                    steam.remove();
+                }, 1600);
+            }
+        }
+
+        // Start Simulasi
+        initParticles();
+        updatePhysics();
+    </script>
+
+    <!-- TAB SWITCHING LOGIC -->
+    <script>
+        function switchTab(tabName) {
+            playSound('click');
+            
+            // Hide all sections
+            document.getElementById('section-lab').classList.add('hidden');
+            document.getElementById('section-sortir').classList.add('hidden');
+            document.getElementById('section-perubahan').classList.add('hidden');
+
+            // Deactivate all buttons style
+            const tabs = ['lab', 'sortir', 'perubahan'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "px-3 py-1.5 rounded-full font-bold transition-all text-white hover:bg-white/10";
+            });
+
+            // Show selected section & activate button
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "px-3 py-1.5 rounded-full font-bold transition-all bg-white text-emerald-600 shadow-sm";
+
+            // Khusus tab sortir: jika baru ganti tab, set ulang game jika masih kosong
+            if (tabName === 'sortir' && sortirCurrentItem === null) {
+                resetSortirGame();
+            }
+        }
+    </script>
+
+    <!-- LOGIKA GAME SORTIR BENDA (DETEKTIF ZAT) -->
+    <script>
+        // Database Benda
+        const itemsList = [
+            { name: "Pensil Kayu ✏️", type: "Padat", tip: "Keras dan tidak berubah bentuk saat dipindah wadah." },
+            { name: "Air Sirup Manis 🍹", type: "Cair", tip: "Mengalir dan bentuknya mengikuti gelas saji." },
+            { name: "Gas Helium Balon 🎈", type: "Gas", tip: "Membuat balon melayang dan mengisi semua ruang balon." },
+            { name: "Batu Kali 🪨", type: "Padat", tip: "Keras, padat, dan tidak mudah dikompresi." },
+            { name: "Kecap Manis 🧴", type: "Cair", tip: "Kental namun tetap mengalir mengikuti botol wadahnya." },
+            { name: "Asap Api Unggun 🪵", type: "Gas", tip: "Melayang bebas di udara tanpa batas penampung." },
+            { name: "Susu Kotak 🥛", type: "Cair", tip: "Minuman menyehatkan yang mengalir lancar." },
+            { name: "Oksigen Tabung 💨", type: "Gas", tip: "Gas tak kasat mata yang kita hirup setiap saat." },
+            { name: "Buku Tulis 📘", type: "Padat", tip: "Benda berukuran tetap diletakkan di dalam tas." },
+            { name: "Minyak Goreng 🧪", type: "Cair", tip: "Cairan kuning licin untuk menggoreng kerupuk." }
+        ];
+
+        let playDeck = [];
+        let sortirCurrentItem = null;
+        let sortirScoreVal = 0;
+
+        function resetSortirGame() {
+            playDeck = [...itemsList].sort(() => Math.random() - 0.5); // Acak urutan soal
+            sortirScoreVal = 0;
+            document.getElementById('sortir-score').innerText = sortirScoreVal;
+            document.getElementById('game-over-sortir').classList.add('hidden');
+            nextSortirItem();
+        }
+
+        function nextSortirItem() {
+            document.getElementById('sortir-remaining').innerText = playDeck.length;
+
+            if (playDeck.length === 0) {
+                // Selesai Game
+                document.getElementById('sortir-card-container').innerHTML = "";
+                document.getElementById('game-over-sortir').classList.remove('hidden');
+                playSound('success');
+                return;
+            }
+
+            sortirCurrentItem = playDeck.pop();
+            renderSortirCard(sortirCurrentItem);
+        }
+
+        function renderSortirCard(item) {
+            const container = document.getElementById('sortir-card-container');
+            container.innerHTML = `
+                <div class="bg-gradient-to-tr from-white to-amber-50 p-6 rounded-2xl border-4 border-amber-300 shadow-md text-center transform scale-95 transition-all hover:scale-100">
+                    <div class="text-[10px] text-amber-600 font-bold uppercase tracking-widest">Identifikasi Benda</div>
+                    <div class="text-2xl font-bubble text-slate-800 my-3">${item.name}</div>
+                    <div class="text-xs bg-amber-100/60 p-2 rounded-xl text-slate-600 italic">
+                        🔍 Petunjuk: "${item.tip}"
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitSort(answer) {
+            if (!sortirCurrentItem) return;
+
+            const feedback = document.getElementById('feedback-sortir');
+            feedback.classList.remove('hidden');
+
+            if (sortirCurrentItem.type === answer) {
+                // BENAR
+                sortirScoreVal += 10;
+                document.getElementById('sortir-score').innerText = sortirScoreVal;
+                playSound('success');
+
+                feedback.innerText = `🟢 Hebat! ${sortirCurrentItem.name} adalah Zat ${answer.toUpperCase()}!`;
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+
+                nextSortirItem();
+            } else {
+                // SALAH
+                playSound('fail');
+                feedback.innerText = `🔴 Kurang Tepat! ${sortirCurrentItem.name} itu bukan ${answer.toUpperCase()}. Yuk coba lagi!`;
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 border border-rose-300";
+            }
+
+            // Sembunyikan pesan setelah 3 detik
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+
+    <!-- LOGIKA TANTANGAN PERUBAHAN WUJUD (KUIS INTERAKTIF) -->
+    <script>
+        const quizQuestions = [
+            {
+                q: "Ibu guru sedang melelehkan mentega di atas wajan yang panas. Mentega tersebut awalnya keras lalu mencair menjadi minyak kuning. Peristiwa ini disebut...",
+                options: ["Mencair", "Membeku", "Menguap", "Menyublim"],
+                ans: "Mencair",
+                points: 100
+            },
+            {
+                q: "Andi menaruh segelas air mineral di dalam kulkas pembeku (freezer). Keesokan harinya, air tersebut mengeras menjadi balok es. Perubahan wujud ini disebut...",
+                options: ["Mengembun", "Membeku", "Mengkristal", "Mencair"],
+                ans: "Membeku",
+                points: 100
+            },
+            {
+                q: "Baju-baju basah yang dijemur di bawah terik matahari lama-kelamaan menjadi kering. Air pada baju tersebut berubah menjadi gas melayang di udara karena proses...",
+                options: ["Menguap", "Mengembun", "Menyublim", "Mengkristal"],
+                ans: "Menguap",
+                points: 100
+            },
+            {
+                q: "Saat pagi hari yang dingin, kita bisa melihat adanya bintik-bintik air yang menempel di permukaan daun rumput luar rumah, padahal malamnya tidak hujan. Peristiwa ini disebut...",
+                options: ["Menguap", "Mengembun", "Menyublim", "Membeku"],
+                ans: "Mengembun",
+                points: 100
+            },
+            {
+                q: "Kakak menyimpan kapur barus (kamper) wangi di dalam lemari bajunya. Sebulan kemudian, kamper tersebut habis tanpa basah sedikit pun. Kamper padat langsung berubah menjadi gas wangi lewat proses...",
+                options: ["Mengkristal", "Menguap", "Menyublim", "Mengembun"],
+                ans: "Menyublim",
+                points: 100
+            },
+            {
+                q: "Uap air di atmosfer kutub yang sangat dingin tiba-tiba mendingin secara ekstrem dan berubah menjadi kristal salju padat tanpa sempat menjadi air cair. Peristiwa unik ini disebut...",
+                options: ["Mencair", "Membeku", "Mengkristal", "Menyublim"],
+                ans: "Mengkristal",
+                points: 100
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function loadQuizQuestion() {
+            if (quizIndex >= quizQuestions.length) {
+                // Tampilkan sertifikat akhir kuis
+                document.getElementById('quiz-box').classList.add('hidden');
+                document.getElementById('quiz-finish-container').classList.remove('hidden');
+                playSound('success');
+                return;
+            }
+
+            const current = quizQuestions[quizIndex];
+            document.getElementById('quiz-no').innerText = `MISI #${quizIndex + 1} DARI ${quizQuestions.length}`;
+            document.getElementById('quiz-points').innerText = `⭐ +${current.points} Poin`;
+            document.getElementById('quiz-question').innerText = `"${current.q}"`;
+            document.getElementById('quiz-progress').innerText = `${quizIndex} / ${quizQuestions.length}`;
+
+            // Render Pilihan Jawaban
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = "";
+            
+            current.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white hover:bg-purple-100 text-purple-700 font-bold py-3 px-4 rounded-xl text-sm border-2 border-purple-200 hover:border-purple-400 transition-all text-left flex items-center justify-between";
+                btn.innerHTML = `<span>${opt}</span> <span class="text-xs text-purple-400 opacity-0 group-hover:opacity-100">Pilih ➔</span>`;
+                btn.onclick = () => submitQuizAnswer(opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function submitQuizAnswer(answer) {
+            const current = quizQuestions[quizIndex];
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+
+            if (answer === current.ans) {
+                // JAWABAN BENAR
+                quizScore += current.points;
+                playSound('success');
+                feedback.innerText = `🎉 Benar Sekali! Kamu memang pintar!`;
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-xs bg-emerald-100 text-emerald-800 border border-emerald-300 animate-bounce";
+                
+                // Lanjut ke soal berikutnya setelah jeda singkat
+                quizIndex++;
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                    loadQuizQuestion();
+                }, 1800);
+            } else {
+                // JAWABAN SALAH
+                playSound('fail');
+                feedback.innerText = `❌ Kurang Tepat, ayo amati petunjuk di atas & coba lagi!`;
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-xs bg-rose-100 text-rose-800 border border-rose-300";
+            }
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-box').classList.remove('hidden');
+            document.getElementById('quiz-finish-container').classList.add('hidden');
+            loadQuizQuestion();
+        }
+
+        function printCertificate() {
+            const nameInput = document.getElementById('student-name').value || "Ilmuwan Cilik Hebat";
+            
+            // Menyusun konten cetak piagam yang rapi & ramah printer
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Piagam Ilmuwan Cilik - ${nameInput}</title>
+                    <style>
+                        body { font-family: 'Courier New', sans-serif; text-align: center; padding: 50px; border: 15px double #10b981; }
+                        h1 { color: #059669; font-size: 36px; margin-bottom: 5px; }
+                        p { font-size: 18px; color: #374151; }
+                        .name { font-size: 28px; font-weight: bold; text-decoration: underline; color: #d97706; margin: 30px 0; }
+                        .footer { margin-top: 50px; font-size: 14px; color: #9ca3af; }
+                    </style>
+                </head>
+                <body onload="window.print()">
+                    <h1>🏆 PIAGAM ILMUWAN CILIK 🏆</h1>
+                    <p>Sertifikat ini secara bangga diberikan kepada:</p>
+                    <div class="name">${nameInput}</div>
+                    <p>Telah Berhasil Menyelesaikan Seluruh Tantangan Interaktif</p>
+                    <p><b>Materi: Wujud Zat dan Perubahannya (IPAS Kelas 4 SD)</b></p>
+                    <div class="footer">
+                        Tanggal: ${new Date().toLocaleDateString('id-ID')}<br>
+                        <i>Media Belajar Interaktif Kurikulum Merdeka</i>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // Jalankan kuis pertama kali saat halaman dibuka
+        loadQuizQuestion();
+    </script>
+
+</body>
+</html>
